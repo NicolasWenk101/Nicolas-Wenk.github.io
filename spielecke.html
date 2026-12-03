@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spielecke | Nicolas' Webseite</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/toys.js" defer></script>
+</head>
+<body>
+  <header>
+    <nav aria-label="Hauptnavigation">
+      <a class="logo" href="index.html">Nicolas</a>
+      <a class="link" href="index.html">Start</a>
+      <a class="link" href="spielecke.html" aria-current="page">Spielecke</a>
+      <a class="link" href="ueber-mich.html">Über mich</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>🎮 Spielecke</h1>
+    <p>Hier darfst du nach Herzenslust herumklicken.</p>
+
+    <div class="cards">
+      <section class="card pink" id="toy-color" aria-labelledby="t1">
+        <h2 id="t1">🎨 Farbenwechsler</h2>
+        <p class="toy-output" aria-live="polite">Drück den Knopf!</p>
+        <button class="btn" type="button">Farbe wechseln</button>
+      </section>
+
+      <section class="card yellow" id="toy-joke" aria-labelledby="t2">
+        <h2 id="t2">😄 Witz &amp; Kompliment</h2>
+        <p class="toy-output" aria-live="polite">Bereit für einen Lacher?</p>
+        <button class="btn" type="button" data-kind="joke">Witz</button>
+        <button class="btn" type="button" data-kind="compliment">Kompliment</button>
+      </section>
+
+      <section class="card blue" id="toy-dice" aria-labelledby="t3">
+        <h2 id="t3">🎲 Würfel</h2>
+        <p class="toy-output dice-face" aria-live="polite">⚀</p>
+        <button class="btn" type="button">Würfeln</button>
+      </section>
+
+      <section class="card green" id="toy-click" aria-labelledby="t4">
+        <h2 id="t4">⭐ Klickspiel</h2>
+        <p class="toy-output">Klicke so oft du kannst in 10 Sekunden!</p>
+        <p class="score" aria-live="polite">0</p>
+        <button class="btn" type="button">Start</button>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>Gemacht mit Spass 🌈</p>
+  </footer>
+</body>
+</html>

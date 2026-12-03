@@ -1,0 +1,44 @@
+# SPEC: Personal website
+
+## 1. Purpose and audience
+- Audience: friends and family.
+- Goal: share ideas and random fun stuff. Not serious.
+- Language: German. Set `<html lang="de">` and write all visible text in German.
+
+## 2. Content and sections
+- **Home / intro** (`index.html`): playful greeting, short teaser, links to the other sections.
+- **Spielecke / fun area** (`spielecke.html`): the main area. Several small JavaScript toys, each a self-contained widget on the page. Initial set (to be confirmed): colour-changing button, random compliment/joke generator, dice roller, simple click game. Easy to add more later.
+- **Über mich / about me** (`ueber-mich.html`): short, informal intro, with an optional photo (relative path, with alt text).
+- Shared header/navigation and footer on every page.
+- Not included: a blog. "Writing / blog" was ticked in the first interview round but not selected as a section in the second. It is out of scope for v1. The fun area and the about page can hold short thoughts.
+
+## 3. Design
+- Look: playful and colourful. Bright palette, rounded corners, large friendly headings, subtle hover/click animations.
+- Single theme only: no dark mode, no theme toggle.
+- Fonts: system font stack only (no external fonts). The playful feel comes from size, weight and colour, optionally a rounded system font such as `ui-rounded, "Comic Sans MS", system-ui, sans-serif`.
+- Responsive: mobile-first, flexible layout (flexbox/grid), readable on phones.
+- Accessibility: sufficient colour contrast, semantic HTML, keyboard-usable controls, `prefers-reduced-motion` respected for animations.
+
+## 4. Must not be on the site
+- No personal contact details (no address, phone number or email).
+- No external fonts or CDNs: everything is served from this folder.
+- No trackers or third-party scripts (follows from the above and the plain-tech approach).
+
+## 5. Technical approach
+- Plain HTML, CSS and JavaScript only. No frameworks, no build step.
+- Files, all in the repo root (hosted on GitHub Pages; the repo is `Nicolas-Wenk.github.io`):
+  - `index.html` (start page), `spielecke.html`, `ueber-mich.html`
+  - `css/style.css`: shared styles, with CSS custom properties for the palette
+  - `js/toys.js`: one function per toy, initialised on the fun page
+  - `images/`: any photos
+- All links and image references use relative paths (per `CLAUDE.md`), e.g. `css/style.css` or `ueber-mich.html`. Never use absolute `/…` paths or full URLs.
+- JavaScript: vanilla, no dependencies. Each toy is isolated so one failing toy cannot break the others.
+- Work directly on `main`; commit only when asked.
+
+## 6. Out of scope for v1
+Blog, contact form, analytics, dark mode, multilingual support, CMS.
+
+## 7. Open points to confirm before building
+- Blog: confirm it is really out of scope.
+- Exact list of toys.
+- Whether to include a photo on the about page.
