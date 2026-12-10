@@ -7,7 +7,7 @@
 
 ## 2. Content and sections
 - **Home / intro** (`index.html`): playful greeting, short teaser, links to the other sections.
-- **Spielecke / fun area** (`spielecke.html`): the main area. Several small JavaScript toys, each a self-contained widget on the page. Initial set (to be confirmed): colour-changing button, random compliment/joke generator, dice roller, simple click game. Easy to add more later.
+- **Spielecke / fun area** (`spielecke.html`): the main area. Several small JavaScript toys, each a self-contained widget on the page. Current set: dice roller, click game (separate Start and Click buttons), reaction-time test, like button with a counter saved in `localStorage`. Easy to add more later.
 - **Über mich / about me** (`ueber-mich.html`): short, informal intro, with an optional photo (relative path, with alt text).
 - Shared header/navigation and footer on every page.
 - Not included: a blog. "Writing / blog" was ticked in the first interview round but not selected as a section in the second. It is out of scope for v1. The fun area and the about page can hold short thoughts.
