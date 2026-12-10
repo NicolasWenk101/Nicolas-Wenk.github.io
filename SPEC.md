@@ -42,3 +42,5 @@ Blog, contact form, analytics, dark mode, multilingual support, CMS.
 - Blog: confirm it is really out of scope.
 - Exact list of toys.
 - Whether to include a photo on the about page.
+
+- **Guestbook** (`index.html`, `js/guestbook.js`): visitors add name + message; all entries are shown (rendered with `textContent`). Stored in Supabase table `guestbook` via the REST API with the publishable key. Row Level Security and grants allow only select and insert for `anon`.

@@ -35,10 +35,24 @@
         <a class="btn" href="ueber-mich.html">Mehr erfahren</a>
       </article>
     </div>
+
+    <section class="card guestbook" aria-labelledby="gb-title">
+      <h2 id="gb-title">Gästebuch</h2>
+      <form id="gb-form">
+        <label for="gb-name">Name</label>
+        <input id="gb-name" name="name" type="text" maxlength="50" required>
+        <label for="gb-message">Nachricht</label>
+        <textarea id="gb-message" name="message" maxlength="500" rows="3" required></textarea>
+        <button class="btn" type="submit">Eintragen</button>
+      </form>
+      <p id="gb-status" aria-live="polite">Lade Einträge …</p>
+      <ul id="gb-list"></ul>
+    </section>
   </main>
 
   <footer>
     <p>Nicolas' Webseite</p>
   </footer>
+  <script src="js/guestbook.js"></script>
 </body>
 </html>
