@@ -9,11 +9,15 @@
   // 1. Würfel
   function initDice(root) {
     var out = root.querySelector(".toy-output");
+    var msg = root.querySelector(".dice-msg");
     var faces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
     root.querySelector("button").addEventListener("click", function () {
-      var n = Math.floor(Math.random() * 6);
-      out.textContent = faces[n];
-      out.setAttribute("aria-label", "Gewürfelt: " + (n + 1));
+      var rolls = [0, 0, 0].map(function () { return Math.floor(Math.random() * 6); });
+      var won = rolls[0] === rolls[1] && rolls[1] === rolls[2];
+      out.textContent = rolls.map(function (n) { return faces[n]; }).join(" ");
+      out.setAttribute("aria-label", "Gewürfelt: " + rolls.map(function (n) { return n + 1; }).join(", "));
+      msg.textContent = won ? "🎉 Gewonnen! Dreimal die " + (rolls[0] + 1) + "!" : "Leider nicht gewonnen.";
+      msg.classList.toggle("won", won);
       out.classList.remove("roll");
       void out.offsetWidth; // Animation neu starten
       out.classList.add("roll");

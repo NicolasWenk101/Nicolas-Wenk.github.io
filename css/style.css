@@ -141,6 +141,8 @@ a { color: var(--accent); }
 
 .dice-face { font-size: 3.5rem; line-height: 1; color: var(--ink); }
 .dice-face.roll { animation: shake 0.4s ease; }
+.dice-msg { min-height: 1.5em; margin: 0.5rem 0; }
+.dice-msg.won { color: var(--ink); font-weight: bold; }
 @keyframes shake {
   0%, 100% { transform: rotate(0); }
   25% { transform: rotate(-12deg); }
