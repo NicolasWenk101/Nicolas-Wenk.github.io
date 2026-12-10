@@ -18,42 +18,49 @@
   </header>
 
   <main>
-    <h1>🎮 Spielecke</h1>
-    <p>Hier darfst du nach Herzenslust herumklicken.</p>
+    <h1>Spielecke</h1>
+    <p>Ein paar kleine Spiele zum Ausprobieren.</p>
 
     <div class="cards">
-      <section class="card blue" id="toy-dice" aria-labelledby="t3">
-        <h2 id="t3">🎲 Würfel</h2>
+      <section class="card" id="toy-dice" aria-labelledby="t-dice">
+        <h2 id="t-dice">Würfel</h2>
         <p class="toy-output dice-face" aria-live="polite">⚀</p>
         <button class="btn" type="button">Würfeln</button>
       </section>
 
-      <section class="card green" id="toy-click" aria-labelledby="t4">
-        <h2 id="t4">⭐ Klickspiel</h2>
-        <p class="toy-output" aria-live="polite">Klicke so oft du kannst in 10 Sekunden! Mit „Start“ geht es los.</p>
+      <section class="card" id="toy-click" aria-labelledby="t-click">
+        <h2 id="t-click">Klickspiel</h2>
+        <p class="toy-output" aria-live="polite">Klicke so oft du kannst in 10 Sekunden. Nach „Start“ läuft ein Countdown.</p>
         <p class="score" aria-live="off">0</p>
         <div class="btn-row">
           <button class="btn btn-start" type="button">Start</button>
-          <button class="btn btn-hit" type="button" disabled>Klick!</button>
+          <button class="btn btn-hit" type="button" disabled>Klick</button>
         </div>
       </section>
 
-      <section class="card yellow" id="toy-reaction" aria-labelledby="t6">
-        <h2 id="t6">⚡ Reaktionstest</h2>
-        <p class="toy-output" aria-live="polite">Warte auf Grün, dann klick so schnell du kannst!</p>
+      <section class="card" id="toy-reaction" aria-labelledby="t-reaction">
+        <h2 id="t-reaction">Reaktionstest</h2>
+        <p class="toy-output" aria-live="polite">Warte auf Grün, dann klicke so schnell du kannst.</p>
         <button class="btn reaction-pad" type="button">Start</button>
       </section>
 
-      <section class="card pink" id="toy-like" aria-labelledby="t5">
-        <h2 id="t5">❤️ Gefällt mir</h2>
+      <section class="card" id="toy-memory" aria-labelledby="t-memory">
+        <h2 id="t-memory">Gedächtnistraining</h2>
+        <p class="toy-output" aria-live="polite">Merke dir die Zahlen von 1 bis 9 und klicke sie danach der Reihe nach an.</p>
+        <div class="memory-grid" role="group" aria-label="Zahlenfeld"></div>
+        <button class="btn btn-start" type="button">Start</button>
+      </section>
+
+      <section class="card" id="toy-like" aria-labelledby="t-like">
+        <h2 id="t-like">Gefällt mir</h2>
         <p class="score" aria-live="polite">0</p>
-        <button class="btn" type="button">👍 Gefällt mir</button>
+        <button class="btn" type="button">Gefällt mir</button>
       </section>
     </div>
   </main>
 
   <footer>
-    <p>Gemacht mit Spass 🌈</p>
+    <p>Nicolas' Webseite</p>
   </footer>
 </body>
 </html>

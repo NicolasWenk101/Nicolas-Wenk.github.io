@@ -2,20 +2,20 @@
 
 ## 1. Purpose and audience
 - Audience: friends and family.
-- Goal: share ideas and random fun stuff. Not serious.
+- Goal: share ideas and small games in a calm, restrained style.
 - Language: German. Set `<html lang="de">` and write all visible text in German.
 
 ## 2. Content and sections
-- **Home / intro** (`index.html`): playful greeting, short teaser, links to the other sections.
-- **Spielecke / fun area** (`spielecke.html`): the main area. Several small JavaScript toys, each a self-contained widget on the page. Current set: dice roller, click game (separate Start and Click buttons), reaction-time test, like button with a counter saved in `localStorage`. Easy to add more later.
+- **Home / intro** (`index.html`): friendly greeting, short teaser, links to the other sections.
+- **Spielecke / fun area** (`spielecke.html`): the main area. Several small JavaScript toys, each a self-contained widget on the page. Current set: dice roller, click game (3-2-1 countdown, separate Start and Click buttons), reaction-time test, memory game (3x3 grid, numbers 1-9 shown briefly, then clicked in order), like button with a counter saved in `localStorage`. Easy to add more later.
 - **Über mich / about me** (`ueber-mich.html`): short, informal intro, with an optional photo (relative path, with alt text).
 - Shared header/navigation and footer on every page.
 - Not included: a blog. "Writing / blog" was ticked in the first interview round but not selected as a section in the second. It is out of scope for v1. The fun area and the about page can hold short thoughts.
 
 ## 3. Design
-- Look: playful and colourful. Bright palette, rounded corners, large friendly headings, subtle hover/click animations.
+- Look: calm and restrained. Neutral light-grey/white palette with a single muted blue accent, small corner radius, thin borders, no emojis in headings, minimal animation.
 - Single theme only: no dark mode, no theme toggle.
-- Fonts: system font stack only (no external fonts). The playful feel comes from size, weight and colour, optionally a rounded system font such as `ui-rounded, "Comic Sans MS", system-ui, sans-serif`.
+- Fonts: system font stack only (no external fonts). Use `system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif`; no rounded or comic-style fonts.
 - Responsive: mobile-first, flexible layout (flexbox/grid), readable on phones.
 - Accessibility: sufficient colour contrast, semantic HTML, keyboard-usable controls, `prefers-reduced-motion` respected for animations.
 
