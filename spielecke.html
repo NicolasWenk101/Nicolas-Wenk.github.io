@@ -22,19 +22,6 @@
     <p>Hier darfst du nach Herzenslust herumklicken.</p>
 
     <div class="cards">
-      <section class="card pink" id="toy-color" aria-labelledby="t1">
-        <h2 id="t1">🎨 Farbenwechsler</h2>
-        <p class="toy-output" aria-live="polite">Drück den Knopf!</p>
-        <button class="btn" type="button">Farbe wechseln</button>
-      </section>
-
-      <section class="card yellow" id="toy-joke" aria-labelledby="t2">
-        <h2 id="t2">😄 Witz &amp; Kompliment</h2>
-        <p class="toy-output" aria-live="polite">Bereit für einen Lacher?</p>
-        <button class="btn" type="button" data-kind="joke">Witz</button>
-        <button class="btn" type="button" data-kind="compliment">Kompliment</button>
-      </section>
-
       <section class="card blue" id="toy-dice" aria-labelledby="t3">
         <h2 id="t3">🎲 Würfel</h2>
         <p class="toy-output dice-face" aria-live="polite">⚀</p>
@@ -43,9 +30,18 @@
 
       <section class="card green" id="toy-click" aria-labelledby="t4">
         <h2 id="t4">⭐ Klickspiel</h2>
-        <p class="toy-output">Klicke so oft du kannst in 10 Sekunden!</p>
-        <p class="score" aria-live="polite">0</p>
-        <button class="btn" type="button">Start</button>
+        <p class="toy-output" aria-live="polite">Klicke so oft du kannst in 10 Sekunden! Mit „Start“ geht es los.</p>
+        <p class="score" aria-live="off">0</p>
+        <div class="btn-row">
+          <button class="btn btn-start" type="button">Start</button>
+          <button class="btn btn-hit" type="button" disabled>Klick!</button>
+        </div>
+      </section>
+
+      <section class="card yellow" id="toy-reaction" aria-labelledby="t6">
+        <h2 id="t6">⚡ Reaktionstest</h2>
+        <p class="toy-output" aria-live="polite">Warte auf Grün, dann klick so schnell du kannst!</p>
+        <button class="btn reaction-pad" type="button">Start</button>
       </section>
 
       <section class="card pink" id="toy-like" aria-labelledby="t5">

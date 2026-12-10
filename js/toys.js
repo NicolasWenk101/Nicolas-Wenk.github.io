@@ -6,45 +6,7 @@
     return list[Math.floor(Math.random() * list.length)];
   }
 
-  // 1. Farbenwechsler
-  function initColor(root) {
-    var out = root.querySelector(".toy-output");
-    var colors = [
-      ["Himbeerrot", "#ff5fa2"], ["Sonnengelb", "#ffd23f"], ["Himmelblau", "#3ec6ff"],
-      ["Minzgrün", "#4ede9a"], ["Veilchenlila", "#8a5cf6"], ["Orange", "#ff9f43"]
-    ];
-    root.querySelector("button").addEventListener("click", function () {
-      var c = pick(colors);
-      root.style.background = c[1];
-      out.textContent = c[0];
-    });
-  }
-
-  // 2. Witz und Kompliment
-  function initJoke(root) {
-    var out = root.querySelector(".toy-output");
-    var jokes = [
-      "Was macht ein Pirat am Computer? Er drückt die Enter-Taste.",
-      "Warum können Geister so schlecht lügen? Man kann durch sie hindurchsehen.",
-      "Was ist grün und klopft an die Tür? Ein Klopfsalat.",
-      "Treffen sich zwei Magnete. Sagt der eine: Ich fühle mich so angezogen von dir!",
-      "Was sagt der große Stift zum kleinen Stift? Wachs-mal-stift!"
-    ];
-    var compliments = [
-      "Du hast ein tolles Lächeln! 😊",
-      "Mit dir wird es nie langweilig. 🌟",
-      "Du bist genau richtig, so wie du bist. 💛",
-      "Deine Ideen sind richtig gut! 💡",
-      "Heute strahlst du besonders. ☀️"
-    ];
-    root.querySelectorAll("button").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        out.textContent = pick(btn.dataset.kind === "joke" ? jokes : compliments);
-      });
-    });
-  }
-
-  // 3. Würfel
+  // 1. Würfel
   function initDice(root) {
     var out = root.querySelector(".toy-output");
     var faces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
@@ -58,34 +20,79 @@
     });
   }
 
-  // 4. Klickspiel
+  // 2. Klickspiel: "Start" und "Klick!" sind getrennte Knöpfe,
+  // damit man nach Ablauf der Zeit nicht versehentlich neu startet.
   function initClick(root) {
-    var btn = root.querySelector("button");
+    var start = root.querySelector(".btn-start");
+    var hit = root.querySelector(".btn-hit");
     var score = root.querySelector(".score");
     var info = root.querySelector(".toy-output");
-    var best = 0, count = 0, running = false, timer = null;
+    var best = 0, count = 0;
 
-    btn.addEventListener("click", function () {
-      if (!running) {
-        running = true;
-        count = 0;
-        score.textContent = "0";
-        info.textContent = "Klick, klick, klick!";
-        btn.textContent = "Klick!";
+    start.addEventListener("click", function () {
+      count = 0;
+      score.textContent = "0";
+      info.textContent = "Klick, klick, klick!";
+      start.disabled = true;
+      hit.disabled = false;
+      hit.focus();
+      setTimeout(function () {
+        hit.disabled = true;
+        if (count > best) best = count;
+        info.textContent = "Zeit um! " + count + " Klicks. Rekord: " + best;
+        // kurze Pause, damit schnelles Weiterklicken nicht neu startet
+        setTimeout(function () {
+          start.disabled = false;
+          start.textContent = "Nochmal";
+        }, 1000);
+      }, 10000);
+    });
+
+    hit.addEventListener("click", function () {
+      count += 1;
+      score.textContent = String(count);
+    });
+  }
+
+  // 3. Reaktionstest
+  function initReaction(root) {
+    var pad = root.querySelector(".reaction-pad");
+    var info = root.querySelector(".toy-output");
+    var state = "idle"; // idle | waiting | go
+    var timer = null, t0 = 0, best = null;
+
+    function reset(text, label) {
+      state = "idle";
+      pad.className = "btn reaction-pad";
+      pad.textContent = label;
+      info.textContent = text;
+    }
+
+    pad.addEventListener("click", function () {
+      if (state === "idle") {
+        state = "waiting";
+        pad.className = "btn reaction-pad red";
+        pad.textContent = "Warten …";
+        info.textContent = "Warte auf Grün …";
         timer = setTimeout(function () {
-          running = false;
-          if (count > best) best = count;
-          info.textContent = "Zeit um! " + count + " Klicks. Rekord: " + best;
-          btn.textContent = "Nochmal";
-        }, 10000);
+          state = "go";
+          pad.className = "btn reaction-pad green";
+          pad.textContent = "Jetzt!";
+          info.textContent = "Jetzt klicken!";
+          t0 = performance.now();
+        }, 1500 + Math.random() * 3500);
+      } else if (state === "waiting") {
+        clearTimeout(timer);
+        reset("Zu früh! Warte, bis es grün wird.", "Nochmal");
       } else {
-        count += 1;
-        score.textContent = String(count);
+        var ms = Math.round(performance.now() - t0);
+        if (best === null || ms < best) best = ms;
+        reset(ms + " ms. Bestzeit: " + best + " ms", "Nochmal");
       }
     });
   }
 
-  // 5. Gefällt-mir-Knopf (Zähler bleibt im Browser gespeichert)
+  // 4. Gefällt-mir-Knopf (Zähler bleibt im Browser gespeichert)
   function initLike(root) {
     var score = root.querySelector(".score");
     var key = "likeCount";
@@ -104,7 +111,12 @@
     });
   }
 
-  var toys = { "toy-color": initColor, "toy-joke": initJoke, "toy-dice": initDice, "toy-click": initClick, "toy-like": initLike };
+  var toys = {
+    "toy-dice": initDice,
+    "toy-click": initClick,
+    "toy-reaction": initReaction,
+    "toy-like": initLike
+  };
 
   Object.keys(toys).forEach(function (id) {
     var root = document.getElementById(id);

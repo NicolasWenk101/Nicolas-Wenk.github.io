@@ -131,6 +131,21 @@ h2 { margin-top: 0; }
 .btn:hover { transform: translateY(-2px); }
 .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
 
+.btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+.btn-hit { background: var(--ink); }
+
+.reaction-pad {
+  display: block;
+  width: 100%;
+  padding: 1.5rem 1rem;
+  font-size: 1.4rem;
+  border-radius: var(--radius);
+}
+.reaction-pad.red { background: #d62839; color: #fff; }
+.reaction-pad.green { background: #4ede9a; color: var(--ink); }
+
 .toy-output {
   min-height: 3.5rem;
   display: flex;
