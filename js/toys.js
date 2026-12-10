@@ -10,17 +10,46 @@
   function initDice(root) {
     var out = root.querySelector(".toy-output");
     var msg = root.querySelector(".dice-msg");
+    var btn = root.querySelector("button");
     var faces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
-    root.querySelector("button").addEventListener("click", function () {
-      var rolls = [0, 0, 0].map(function () { return Math.floor(Math.random() * 6); });
-      var won = rolls[0] === rolls[1] && rolls[1] === rolls[2];
-      out.textContent = rolls.map(function (n) { return faces[n]; }).join(" ");
-      out.setAttribute("aria-label", "Gewürfelt: " + rolls.map(function (n) { return n + 1; }).join(", "));
-      msg.textContent = won ? "🎉 Gewonnen! Dreimal die " + (rolls[0] + 1) + "!" : "Leider nicht gewonnen.";
-      msg.classList.toggle("won", won);
-      out.classList.remove("roll");
-      void out.offsetWidth; // Animation neu starten
-      out.classList.add("roll");
+    out.setAttribute("aria-live", "off"); // nur das Ergebnis wird vorgelesen
+
+    btn.addEventListener("click", function () {
+      var rolls = [];
+      var shown = ["❔", "❔", "❔"];
+      btn.disabled = true;
+      msg.classList.remove("won");
+      msg.textContent = "Es wird gewürfelt …";
+
+      function draw() { out.textContent = shown.join(" "); }
+      draw();
+
+      // Würfel i rollt ~0,9 s (Gesichter wechseln schnell), dann bleibt er stehen.
+      function rollDie(i) {
+        var timer = setInterval(function () {
+          shown[i] = pick(faces);
+          draw();
+        }, 80);
+        setTimeout(function () {
+          clearInterval(timer);
+          var n = Math.floor(Math.random() * 6);
+          rolls.push(n);
+          shown[i] = faces[n];
+          draw();
+          if (i < 2) setTimeout(function () { rollDie(i + 1); }, 400);
+          else setTimeout(finish, 700); // kurze Spannungspause
+        }, 900);
+      }
+
+      function finish() {
+        var won = rolls[0] === rolls[1] && rolls[1] === rolls[2];
+        out.setAttribute("aria-label", "Gewürfelt: " + rolls.map(function (n) { return n + 1; }).join(", "));
+        msg.textContent = won ? "🎉 Gewonnen! Dreimal die " + (rolls[0] + 1) + "!" : "Leider nicht gewonnen.";
+        msg.classList.toggle("won", won);
+        btn.disabled = false;
+      }
+
+      rollDie(0);
     });
   }
 
