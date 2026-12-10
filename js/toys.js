@@ -85,7 +85,26 @@
     });
   }
 
-  var toys = { "toy-color": initColor, "toy-joke": initJoke, "toy-dice": initDice, "toy-click": initClick };
+  // 5. Gefällt-mir-Knopf (Zähler bleibt im Browser gespeichert)
+  function initLike(root) {
+    var score = root.querySelector(".score");
+    var key = "likeCount";
+    var count = 0;
+    try {
+      count = parseInt(localStorage.getItem(key), 10) || 0;
+    } catch (e) { /* Speicher nicht verfügbar */ }
+    score.textContent = String(count);
+
+    root.querySelector("button").addEventListener("click", function () {
+      count += 1;
+      score.textContent = String(count);
+      try {
+        localStorage.setItem(key, String(count));
+      } catch (e) { /* ignorieren */ }
+    });
+  }
+
+  var toys = { "toy-color": initColor, "toy-joke": initJoke, "toy-dice": initDice, "toy-click": initClick, "toy-like": initLike };
 
   Object.keys(toys).forEach(function (id) {
     var root = document.getElementById(id);
